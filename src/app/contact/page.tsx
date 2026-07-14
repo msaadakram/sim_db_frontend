@@ -12,7 +12,7 @@ const CANONICAL_URL = getCanonicalUrl();
 const CONTACT_URL = `${CANONICAL_URL}/contact`;
 
 const CONTACT_DESCRIPTION =
-  'Contact SIM OWNER DETAIL support for help with CNIC checks, SIM number verification workflows, technical issues, and partnership inquiries in Pakistan.';
+  'Contact SIM Owner Details support for help with mobile number information lookup, live tracker SIM data queries, sim card details, sim ownership checks, and sim details by number for Pakistan.';
 
 const CONTACT_PAGE_JSON_LD = {
   '@context': 'https://schema.org',
@@ -43,45 +43,48 @@ const CONTACT_FAQ_JSON_LD = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'How quickly does SIM OWNER DETAIL support reply?',
+      name: 'How do I get help with SIM owner details lookup?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Support inquiries are typically reviewed within one business day, with urgent verification-flow issues prioritized earlier.',
+        text: 'Email our support team at support@simownerdetail.app with your mobile number query, sim card details issue, or live tracker SIM data problem. We respond within one business day.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Can I request help with CNIC and SIM verification workflows?',
+      name: 'Can I report a wrong sim ownership check result?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. You can contact support for guidance on practical CNIC-linked SIM checks, result interpretation, and safe next steps.',
+        text: 'Yes. If your sim ownership check or mobile number information result looks incorrect, contact us with the number and expected details. Our team will investigate and correct the sim details by number data.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Do you offer business partnerships or integrations?',
+      name: 'Do you offer business API access for mobile number details?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Use the partnerships email channel and include your use case, expected volume, and technical requirements for a faster response.',
+        text: 'Yes. Business users and developers can request API access for bulk mobile number owner details, sim card information, and live tracker SIM data via our partnerships channel.',
       },
     },
   ],
 } as const;
 
 export const metadata: Metadata = {
-  title: 'Contact SIM OWNER DETAIL | Support for SIM & CNIC Queries',
+  title: 'Contact SIM Owner Details – Support for Mobile Number Information & SIM Queries',
   description: CONTACT_DESCRIPTION,
   keywords: [
-    'contact sim owner detail',
-    'sim verification support pakistan',
-    'cnic check help',
-    'sim number verification support',
+    'contact sim owner details',
+    'sim owner details support',
+    'mobile number information help',
+    'sim card details support pakistan',
+    'live tracker sim data query',
+    'sim ownership check support',
+    'sim details by number help',
   ],
   alternates: {
     canonical: CONTACT_URL,
   },
   openGraph: {
-    title: 'Contact SIM OWNER DETAIL | Support for SIM & CNIC Queries',
+    title: 'Contact SIM Owner Details – Mobile Number Information Support Pakistan',
     description: CONTACT_DESCRIPTION,
     url: CONTACT_URL,
     siteName: SEO_SITE_NAME,
@@ -89,9 +92,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Contact SIM OWNER DETAIL | Support Team',
+    title: 'Contact SIM Owner Details Support Team',
     description:
-      'Get support for SIM and CNIC verification workflows, technical issues, and business inquiries in Pakistan.',
+      'Get help with SIM owner details, mobile number information, live tracker SIM data, and sim ownership check queries for Pakistan.',
   },
   robots: {
     index: true,
@@ -140,59 +143,102 @@ export default function ContactPage() {
           <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-b from-muted/30 to-white">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-3xl mx-auto mb-12">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl text-primary mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Contact SIM OWNER DETAIL
+                <h1
+                  className="text-4xl sm:text-5xl md:text-6xl text-primary mb-5"
+                  style={{ fontFamily: "'Playfair Display', serif" }}
+                >
+                  Get in Touch
                 </h1>
-                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  Need help with SIM owner checks, CNIC verification workflows, or technical issues?
-                  Reach our team through the channels below and include your query details for faster support.
+                <p
+                  className="text-base sm:text-lg text-muted-foreground leading-relaxed"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  Need help with <strong>SIM owner details</strong>, <strong>mobile number information</strong>,
+                  <strong> live tracker SIM data</strong>, or <strong>sim ownership check</strong>?
+                  Reach our team below — we reply within one business day.
                 </p>
               </div>
 
               <div className="grid md:grid-cols-3 gap-6 mb-10">
                 <a
                   href="mailto:support@simownerdetail.app"
-                  className="rounded-2xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-lg transition"
+                  className="rounded-2xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-lg transition group"
                 >
-                  <h2 className="text-xl text-primary mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <div className="text-3xl mb-3">📧</div>
+                  <h2
+                    className="text-xl text-primary mb-2"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
                     Support Email
                   </h2>
-                  <p className="text-muted-foreground text-sm mb-2">General help, troubleshooting, and verification guidance.</p>
-                  <p className="text-accent font-medium">support@simownerdetail.app</p>
+                  <p className="text-muted-foreground text-sm mb-3">
+                    For SIM card details issues, wrong sim ownership check results, or mobile number
+                    information queries.
+                  </p>
+                  <p className="text-accent font-medium group-hover:underline">support@simownerdetail.app</p>
                 </a>
 
                 <a
                   href="mailto:partnerships@simownerdetail.app"
-                  className="rounded-2xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-lg transition"
+                  className="rounded-2xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-lg transition group"
                 >
-                  <h2 className="text-xl text-primary mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Partnerships
+                  <div className="text-3xl mb-3">🤝</div>
+                  <h2
+                    className="text-xl text-primary mb-2"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
+                    Partnerships & API
                   </h2>
-                  <p className="text-muted-foreground text-sm mb-2">Business collaboration, integrations, and enterprise workflows.</p>
-                  <p className="text-accent font-medium">partnerships@simownerdetail.app</p>
+                  <p className="text-muted-foreground text-sm mb-3">
+                    API access for bulk mobile number owner details, live tracker SIM data, and
+                    enterprise sim card information integration.
+                  </p>
+                  <p className="text-accent font-medium group-hover:underline">partnerships@simownerdetail.app</p>
                 </a>
 
                 <a
                   href="tel:+923001234567"
-                  className="rounded-2xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-lg transition"
+                  className="rounded-2xl border border-border/60 bg-white p-6 shadow-sm hover:shadow-lg transition group"
                 >
-                  <h2 className="text-xl text-primary mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <div className="text-3xl mb-3">📞</div>
+                  <h2
+                    className="text-xl text-primary mb-2"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
                     Phone Support
                   </h2>
-                  <p className="text-muted-foreground text-sm mb-2">For urgent account and verification-flow issues.</p>
-                  <p className="text-accent font-medium">+92 300 1234567</p>
+                  <p className="text-muted-foreground text-sm mb-3">
+                    Urgent sim details by number issues, sim tracking number disputes, or
+                    live tracker SIM data errors.
+                  </p>
+                  <p className="text-accent font-medium group-hover:underline">+92 300 1234567</p>
                 </a>
               </div>
 
               <div className="rounded-3xl border border-border/60 bg-white p-6 sm:p-8 shadow-sm">
-                <h2 className="text-2xl sm:text-3xl text-primary mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Before you contact us
+                <h2
+                  className="text-2xl sm:text-3xl text-primary mb-4"
+                  style={{ fontFamily: "'Playfair Display', serif" }}
+                >
+                  ⚡ Before You Contact Us
                 </h2>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li>• Include the exact page URL where you faced the issue.</li>
-                  <li>• Mention whether your query is mobile-number or CNIC-related.</li>
-                  <li>• Share relevant timestamps and non-sensitive screenshots.</li>
-                  <li>• Never share OTPs, full CNIC images, or sensitive credentials.</li>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li className="flex gap-2">
+                    <span className="text-accent font-bold">✔</span>
+                    Include the mobile number or sim card details that caused the issue.
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-accent font-bold">✔</span>
+                    Mention whether your query is about sim owner details, mobile number information, or live tracker SIM data.
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-accent font-bold">✔</span>
+                    Share the page URL where you encountered incorrect sim ownership check results.
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-red-500 font-bold">✘</span>
+                    Never share full CNIC images, OTPs, or sensitive personal credentials via email.
+                  </li>
                 </ul>
               </div>
             </div>

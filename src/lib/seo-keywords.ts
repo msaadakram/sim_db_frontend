@@ -4,32 +4,79 @@ type CsvKeywordEntry = {
 };
 
 export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
+  // Top tier 50K/mo from keyword CSV
+  { phrase: 'sim owner details', avgMonthlySearches: 500000 },
+  { phrase: 'mobile number details', avgMonthlySearches: 500000 },
+  { phrase: 'sim card', avgMonthlySearches: 500000 },
   { phrase: 'sim data', avgMonthlySearches: 500000 },
   { phrase: 'sim info', avgMonthlySearches: 500000 },
   { phrase: 'sim information', avgMonthlySearches: 500000 },
-  { phrase: 'sim owner details', avgMonthlySearches: 500000 },
   { phrase: 'sim card ownership details', avgMonthlySearches: 500000 },
-  { phrase: 'cnic info', avgMonthlySearches: 50000 },
+  // 50K searches from CSV with 900% YoY growth
+  { phrase: 'live tracker sim data', avgMonthlySearches: 50000 },
+  { phrase: 'sim information with number', avgMonthlySearches: 50000 },
+  { phrase: 'sim data information', avgMonthlySearches: 50000 },
+  { phrase: 'check sim owner name by mobile number online', avgMonthlySearches: 50000 },
+  { phrase: 'owner details by mobile number', avgMonthlySearches: 50000 },
+  { phrase: 'mobile number owner details', avgMonthlySearches: 50000 },
+  { phrase: 'mobile number detail with name and address', avgMonthlySearches: 50000 },
+  { phrase: 'mobile number details with owner name and address', avgMonthlySearches: 50000 },
+  { phrase: 'mobile number details with owner name', avgMonthlySearches: 50000 },
+  // Standard 5K-50K keywords from CSV
   { phrase: 'sim owner', avgMonthlySearches: 50000 },
+  { phrase: 'sim details', avgMonthlySearches: 50000 },
+  { phrase: 'sim no detail', avgMonthlySearches: 50000 },
+  { phrase: 'sim ownership', avgMonthlySearches: 50000 },
+  { phrase: 'sim card owner', avgMonthlySearches: 50000 },
+  { phrase: 'sim data check', avgMonthlySearches: 50000 },
+  { phrase: 'check sim owner', avgMonthlySearches: 50000 },
+  { phrase: 'sim number check', avgMonthlySearches: 50000 },
+  { phrase: 'check sim owner details', avgMonthlySearches: 50000 },
+  { phrase: 'sim owner details online', avgMonthlySearches: 50000 },
+  { phrase: 'sim owner details by number', avgMonthlySearches: 50000 },
+  { phrase: 'sim owner details online check', avgMonthlySearches: 50000 },
+  { phrase: 'sim details by number', avgMonthlySearches: 50000 },
+  { phrase: 'sim number details online check', avgMonthlySearches: 50000 },
+  // From the new Google Keyword CSV file (July 2026)
+  { phrase: 'phone number details with name', avgMonthlySearches: 5000 },
+  { phrase: 'mobile number information', avgMonthlySearches: 5000 },
+  { phrase: 'sim details check', avgMonthlySearches: 5000 },
+  { phrase: 'sim ownership check', avgMonthlySearches: 5000 },
+  { phrase: 'sim tracking number', avgMonthlySearches: 5000 },
+  { phrase: 'sim tracker online', avgMonthlySearches: 5000 },
+  { phrase: 'sim no details', avgMonthlySearches: 5000 },
+  { phrase: 'sim name check', avgMonthlySearches: 5000 },
+  { phrase: 'mobile number detail with name', avgMonthlySearches: 5000 },
+  { phrase: 'check sim details by number', avgMonthlySearches: 5000 },
+  { phrase: 'check sim owner name by mobile number', avgMonthlySearches: 5000 },
+  { phrase: 'owner details by phone number', avgMonthlySearches: 5000 },
+  { phrase: 'mobile owner details', avgMonthlySearches: 5000 },
+  { phrase: 'phone number owner details', avgMonthlySearches: 5000 },
+  { phrase: 'registered sim card', avgMonthlySearches: 5000 },
+  { phrase: 'registered sim', avgMonthlySearches: 5000 },
+  { phrase: 'sim number details online', avgMonthlySearches: 500 },
+  { phrase: 'online mobile number details', avgMonthlySearches: 500 },
+  { phrase: 'sim card number details online', avgMonthlySearches: 500 },
+  { phrase: 'sim card details', avgMonthlySearches: 5000 },
+  { phrase: 'sim card information', avgMonthlySearches: 500 },
+  { phrase: 'check sim owner name', avgMonthlySearches: 500 },
+  { phrase: 'check sim owner details online', avgMonthlySearches: 500 },
+  { phrase: 'sim number check online', avgMonthlySearches: 500 },
+  { phrase: 'mobile number data check', avgMonthlySearches: 50 },
+  { phrase: 'number detail with name and address online', avgMonthlySearches: 500 },
+  // Existing broader keyword set preserved
+  { phrase: 'cnic info', avgMonthlySearches: 50000 },
   { phrase: 'pak sim ga', avgMonthlySearches: 50000 },
   { phrase: 'cnic sim pk', avgMonthlySearches: 50000 },
-  { phrase: 'sim details', avgMonthlySearches: 50000 },
   { phrase: 'tracker sim', avgMonthlySearches: 50000 },
   { phrase: 'pak database', avgMonthlySearches: 50000 },
   { phrase: 'pak sim data', avgMonthlySearches: 50000 },
   { phrase: 'pak sim info', avgMonthlySearches: 50000 },
-  { phrase: 'sim no detail', avgMonthlySearches: 50000 },
-  { phrase: 'sim ownership', avgMonthlySearches: 50000 },
   { phrase: 'cnic sim check', avgMonthlySearches: 50000 },
-  { phrase: 'sim card owner', avgMonthlySearches: 50000 },
-  { phrase: 'sim data check', avgMonthlySearches: 50000 },
-  { phrase: 'cell no details', avgMonthlySearches: 50000 },
-  { phrase: 'check sim owner', avgMonthlySearches: 50000 },
   { phrase: 'sim data online', avgMonthlySearches: 50000 },
   { phrase: 'sim info system', avgMonthlySearches: 50000 },
   { phrase: 'sim number info', avgMonthlySearches: 50000 },
   { phrase: 'sim detail check', avgMonthlySearches: 50000 },
-  { phrase: 'sim number check', avgMonthlySearches: 50000 },
   { phrase: 'check sim by cnic', avgMonthlySearches: 50000 },
   { phrase: 'cnic check online', avgMonthlySearches: 50000 },
   { phrase: 'sim data checking', avgMonthlySearches: 50000 },
@@ -38,27 +85,15 @@ export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
   { phrase: 'ufone number check', avgMonthlySearches: 50000 },
   { phrase: 'cell number details', avgMonthlySearches: 50000 },
   { phrase: 'pak sim information', avgMonthlySearches: 50000 },
-  { phrase: 'sim data information', avgMonthlySearches: 50000 },
   { phrase: 'check sim card number', avgMonthlySearches: 50000 },
-  { phrase: 'live tracker sim data', avgMonthlySearches: 50000 },
-  { phrase: 'mobile number details', avgMonthlySearches: 50000 },
-  { phrase: 'sim details by number', avgMonthlySearches: 50000 },
   { phrase: 'sim information system', avgMonthlySearches: 50000 },
-  { phrase: 'check sim owner details', avgMonthlySearches: 50000 },
   { phrase: 'ufone number check code', avgMonthlySearches: 50000 },
-  { phrase: 'sim owner details online', avgMonthlySearches: 50000 },
   { phrase: 'sim card owner details online', avgMonthlySearches: 50000 },
   { phrase: 'sim verification on cnic', avgMonthlySearches: 50000 },
-  { phrase: 'sim information with number', avgMonthlySearches: 50000 },
-  { phrase: 'sim owner details by number', avgMonthlySearches: 50000 },
   { phrase: 'details of number on sim card', avgMonthlySearches: 50000 },
-  { phrase: 'sim owner details online check', avgMonthlySearches: 50000 },
-  { phrase: 'sim number details online check', avgMonthlySearches: 50000 },
-  { phrase: 'check sim owner name by mobile number', avgMonthlySearches: 50000 },
   { phrase: '668 sim', avgMonthlySearches: 5000 },
   { phrase: 'pak sim', avgMonthlySearches: 5000 },
   { phrase: 'cnic sim', avgMonthlySearches: 5000 },
-  { phrase: 'sim card', avgMonthlySearches: 5000 },
   { phrase: 'check sim', avgMonthlySearches: 5000 },
   { phrase: 'number sim', avgMonthlySearches: 5000 },
   { phrase: 'online sim', avgMonthlySearches: 5000 },
@@ -72,9 +107,7 @@ export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
   { phrase: 'cnic details', avgMonthlySearches: 5000 },
   { phrase: 'pak data sim', avgMonthlySearches: 5000 },
   { phrase: 'pakistan sim', avgMonthlySearches: 5000 },
-  { phrase: 'sim card sim', avgMonthlySearches: 5000 },
   { phrase: 'sim id check', avgMonthlySearches: 5000 },
-  { phrase: 'sim sim card', avgMonthlySearches: 5000 },
   { phrase: '668 sim check', avgMonthlySearches: 5000 },
   { phrase: 'cnic sim info', avgMonthlySearches: 5000 },
   { phrase: 'live sim data', avgMonthlySearches: 5000 },
@@ -95,7 +128,6 @@ export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
   { phrase: 'online sim check', avgMonthlySearches: 5000 },
   { phrase: 'owner sim detail', avgMonthlySearches: 5000 },
   { phrase: 'pak sim data apk', avgMonthlySearches: 5000 },
-  { phrase: 'sim card details', avgMonthlySearches: 5000 },
   { phrase: 'sim data tracker', avgMonthlySearches: 5000 },
   { phrase: 'sim detail owner', avgMonthlySearches: 5000 },
   { phrase: 'sim details info', avgMonthlySearches: 5000 },
@@ -106,7 +138,6 @@ export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
   { phrase: 'id card sim check', avgMonthlySearches: 5000 },
   { phrase: 'number check cnic', avgMonthlySearches: 5000 },
   { phrase: 'number data check', avgMonthlySearches: 5000 },
-  { phrase: 'sim card sim card', avgMonthlySearches: 5000 },
   { phrase: 'sim check details', avgMonthlySearches: 5000 },
   { phrase: 'sim data tracking', avgMonthlySearches: 5000 },
   { phrase: 'cnic details check', avgMonthlySearches: 5000 },
@@ -117,7 +148,6 @@ export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
   { phrase: 'sim details online', avgMonthlySearches: 5000 },
   { phrase: 'sim identity check', avgMonthlySearches: 5000 },
   { phrase: 'sim register check', avgMonthlySearches: 5000 },
-  { phrase: 'sim tracker online', avgMonthlySearches: 5000 },
   { phrase: '668 sim information', avgMonthlySearches: 5000 },
   { phrase: 'cnic details online', avgMonthlySearches: 5000 },
   { phrase: 'cnic number details', avgMonthlySearches: 5000 },
@@ -125,8 +155,6 @@ export const CSV_SEO_KEYWORD_ENTRIES: ReadonlyArray<CsvKeywordEntry> = [
   { phrase: 'online sim database', avgMonthlySearches: 5000 },
   { phrase: 'online sim location', avgMonthlySearches: 5000 },
   { phrase: 'pta sim information', avgMonthlySearches: 5000 },
-
-  // Theme-specific additions from the same CSV file for better blog relevance.
   { phrase: 'nadra sim owner details', avgMonthlySearches: 5000 },
   { phrase: 'nadra sim check', avgMonthlySearches: 500 },
   { phrase: 'nadra sim information', avgMonthlySearches: 500 },
@@ -157,19 +185,19 @@ export type SeoSurface = 'home' | 'blog' | 'features' | 'apps' | 'disclaimer' | 
 
 const SEO_SURFACE_HINTS: Record<SeoSurface, string> = {
   home:
-    'sim owner details online check sim owner details by number sim owner details online sim card owner details online nadra sim owner details sim data check sim details by number cnic sim check mobile number details pta sim check',
+    'sim owner details mobile number details with owner name and address live tracker sim data check sim owner name by mobile number online owner details by mobile number sim card owner details online registered sim card sim details by number sim ownership check sim data',
   blog:
-    'sim owner details online check sim owner details by number sim owner details online sim card owner details online nadra sim owner details sim number details online check cnic details check sim tracker online sim verification',
+    'sim owner details online check sim owner details by number mobile number details with owner name sim tracking number sim tracker online check sim details by number sim card details sim name check registered sim card sim verification',
   features:
-    'sim detail check sim verification on cnic cnic check online sim identity check sim data tracker',
+    'sim details check sim ownership check sim card information mobile number information live tracker sim data sim data tracker sim tracker online check sim owner details phone number details with name',
   apps:
-    'online sim check live tracker sim data sim tracker online sim number check mobile number details',
+    'mobile number owner details live tracker sim data sim tracker online check sim owner name by mobile number sim number check online mobile number details online sim check sim card details',
   disclaimer:
-    'sim details online cnic details online sim verification sim owner details check legal privacy',
+    'sim details online sim card details mobile number details sim owner details legal privacy acceptable use sim data',
   search:
-    'sim number check check sim owner details mobile number details sim details by number cnic check number',
+    'sim number check check sim owner details mobile number details sim details by number phone number details with name sim card number details online check sim details by number mobile number data check',
   article:
-    'sim owner details online check sim owner details by number sim owner details online sim card owner details online nadra sim owner details sim number details online check cnic details check pta sim check sim verification',
+    'sim owner details online check mobile number details with owner name and address live tracker sim data check sim owner name by mobile number online sim card owner details online registered sim card sim tracking number sim verification',
 };
 
 const STOP_WORDS = new Set([
@@ -347,7 +375,7 @@ export function buildBlogSeoDescription(baseDescription: string, options: BlogSe
   const cleanDescription = String(baseDescription || '').replace(/\s+/g, ' ').trim();
 
   if (!cleanDescription) {
-    return 'Learn practical SIM and CNIC verification guidance in Pakistan with legal, privacy-safe workflows and actionable security best practices.';
+    return 'Learn practical SIM owner details, mobile number information, and live tracker SIM data guides for Pakistan. Check registered SIM cards, sim ownership, and sim details by number.';
   }
 
   return truncateMetaText(cleanDescription, 160);
