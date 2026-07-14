@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { SearchPageClient } from './SearchPageClient';
+import SearchPageClient from './SearchPageClient';
 import { getCanonicalUrl } from '@/lib/site-url';
 
 const CANONICAL_URL = getCanonicalUrl();
