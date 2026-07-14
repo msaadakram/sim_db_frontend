@@ -1,26 +1,44 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { SearchPageClient } from './SearchPageClient';
 import { getCanonicalUrl } from '@/lib/site-url';
-import SearchPageClient from './SearchPageClient';
 
 const CANONICAL_URL = getCanonicalUrl();
 
 export const metadata: Metadata = {
-    title: 'Search SIM Number Details | Private Lookup Results',
-    description: 'Run secure SIM and CNIC searches in a private session. This utility page is intentionally noindex to protect privacy and avoid thin indexed URLs.',
-    keywords: [
-        'sim number search',
-        'cnic search session',
-        'private sim lookup results',
-    ],
-    alternates: {
-        canonical: `${CANONICAL_URL}/search`,
-    },
-    robots: {
-        index: false,
-        follow: false,
-    },
+  title: 'Search SIM Owner Details – Find Mobile Number Information & SIM Card Data',
+  description:
+    'Search for SIM owner details, mobile number details with owner name and address, SIM card information by number, sim details check, and check sim owner name by mobile number online.',
+  keywords: [
+    'search sim card number',
+    'sim details by number',
+    'mobile number detail with name',
+    'check sim details by number',
+    'sim owner details online',
+    'sim information with number online',
+    'check sim owner name by mobile number',
+    'mobile number details with owner name',
+    'sim card number details online',
+    'owner details by phone number',
+    'sim number details online',
+    'check sim owner',
+    'sim data check online',
+    'mobile number data check',
+    'online mobile number details',
+  ],
+  alternates: {
+    canonical: `${CANONICAL_URL}/search`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function SearchPage() {
-    return <SearchPageClient />;
+  return (
+    <Suspense fallback={<div>Loading search...</div>}>
+      <SearchPageClient />
+    </Suspense>
+  );
 }
