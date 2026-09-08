@@ -163,9 +163,10 @@ export function Footer() {
               © {currentYear} SIM Owner Details & Phone Number Details. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <Link href="/disclaimer" className="text-white/70 hover:text-accent transition-colors">Privacy Policy</Link>
+              <Link href="/privacy" className="text-white/70 hover:text-accent transition-colors">Privacy Policy</Link>
+              <Link href="/privacy" className="text-white/70 hover:text-accent transition-colors">About the App</Link>
               <Link href="/disclaimer" className="text-white/70 hover:text-accent transition-colors">Terms of Service</Link>
-              <Link href="/disclaimer" className="text-white/70 hover:text-accent transition-colors">Cookie Policy</Link>
+              <Link href="/apps" className="text-white/70 hover:text-accent transition-colors">Our Apps</Link>
             </div>
           </div>
         </div>
