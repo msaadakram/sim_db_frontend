@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { AppFallbackBlock } from './AppPromoBlock';
 
 export interface RelatedGuide {
   slug: string;
@@ -10,7 +11,14 @@ export interface RelatedGuide {
 
 /** "Related guides" block required on every guide/blog post (Phase 3/4). */
 export function RelatedGuides({ guides, title = 'Related guides' }: { guides: RelatedGuide[]; title?: string }) {
-  if (!guides.length) return null;
+  if (!guides.length) {
+    // Phase 3B fallback: never leave a blank section when there is no data.
+    return (
+      <section aria-label={title} className="mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+        <AppFallbackBlock />
+      </section>
+    );
+  }
   return (
     <section aria-label={title} className="mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
       <h2 className="mb-4 text-2xl text-primary sm:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>

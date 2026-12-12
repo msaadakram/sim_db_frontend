@@ -1,5 +1,17 @@
 import type { Metadata } from 'next';
+import { Noto_Nastaliq_Urdu } from 'next/font/google';
 import './globals.css';
+
+// Urdu webfont (Phase 3B): self-hosted subset via next/font, font-display: swap,
+// preload disabled — the woff2 subset is downloaded only when Urdu text renders
+// and is cached thereafter. Falls back to system Nastaliq/Naskh stacks.
+const urduFont = Noto_Nastaliq_Urdu({
+  subsets: ['arabic'],
+  weight: ['400', '700'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-urdu-webfont',
+});
 import { generateMeta, generateOrganizationSchema, generateWebsiteSchema } from '@/lib/generate-meta';
 
 export const metadata: Metadata = generateMeta({
@@ -18,7 +30,7 @@ export default function RootLayout({
   const orgSchema = generateOrganizationSchema();
 
   return (
-    <html lang="en">
+    <html lang="en" className={urduFont.variable}>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
