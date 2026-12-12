@@ -1,29 +1,48 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Consistent URL policy: no trailing slashes (except root), lowercase paths.
+  trailingSlash: false,
+  poweredByHeader: false,
+  // All site imagery is self-hosted (public/); no remote image patterns needed.
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'cdn.sanity.io',
-        pathname: '/images/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        pathname: '/**',
-      },
-    ],
+    remotePatterns: [],
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
-  // Consistent URL policy: no trailing slashes (except root), lowercase paths.
-  trailingSlash: false,
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
+      },
+      {
+        source: '/blog/:path*.webp',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/operators/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
+  },
   async redirects() {
     // Canonical merges from the SEO cleanup (see redirects.csv). Single-hop
     // permanent redirects only — no chains, no loops.
     return [
+      {
+        // Preferred domain: apex -> www (Phase 5). Host-scoped, so preview
+        // and localhost deployments are unaffected.
+        source: '/:path*',
+        has: [{ type: 'host', value: 'simownerdetail.app' }],
+        destination: 'https://www.simownerdetail.app/:path*',
+        permanent: true,
+      },
       {
         // Phase 3B: the dedicated, indexable app page is /app/. The legacy
         // /apps page duplicated it with outdated play-store links, so it

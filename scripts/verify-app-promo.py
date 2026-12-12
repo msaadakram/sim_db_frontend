@@ -144,7 +144,7 @@ def main():
     check("/app: disclaimer (EN)",
           "not affiliated with PTA" in app_body)
     ld_blocks = re.findall(
-        r'<script type="application/ld\+json"[^>]*>(.*?)</script>', app_body, re.S)
+        r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', app_body, re.S)
     mobile = None
     for block in ld_blocks:
         try:
