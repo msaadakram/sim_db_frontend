@@ -35,7 +35,7 @@ export function BlogSection({ initialPosts }: { initialPosts: BlogSectionPost[] 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-accent">Learn &amp; stay safe</p>
+            <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-primary">Learn &amp; stay safe</p>
             <h2 className="text-3xl text-primary sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
               Latest SIM guides
             </h2>
@@ -58,7 +58,7 @@ export function BlogSection({ initialPosts }: { initialPosts: BlogSectionPost[] 
                 <Image src={post.image} alt={post.imageAlt ?? post.title} width={800} height={450} className="aspect-[16/9] w-full object-cover" />
               </Link>
               <div className="flex flex-1 flex-col p-5">
-                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{post.category}</p>
+                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-primary">{post.category}</p>
                 <h3 className="mb-2 leading-snug">
                   <Link href={`/blog/${post.slug}`} className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                     {post.title}

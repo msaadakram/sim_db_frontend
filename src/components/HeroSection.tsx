@@ -102,7 +102,7 @@ export function HeroSection() {
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
               PTA SIM Information System &mdash; full walkthrough in our{' '}
-              <Link href="/blog/check-sims-registered-on-your-cnic" className="text-accent underline underline-offset-4 hover:text-primary">
+              <Link href="/blog/check-sims-registered-on-your-cnic" className="text-primary underline underline-offset-4 hover:text-primary">
                 CNIC SIM check guide
               </Link>
               .

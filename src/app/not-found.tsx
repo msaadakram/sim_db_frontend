@@ -30,7 +30,7 @@ export default function NotFound() {
       <main className="w-full pt-16 sm:pt-20">
         <section className="bg-white">
           <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-24 lg:px-8">
-            <p className="text-sm font-semibold tracking-widest text-accent">404</p>
+            <p className="text-sm font-semibold tracking-widest text-primary">404</p>
             <h1
               className="mt-3 text-3xl leading-tight text-primary sm:text-4xl"
               style={{ fontFamily: "'Playfair Display', serif" }}

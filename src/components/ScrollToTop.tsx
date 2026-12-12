@@ -78,7 +78,7 @@ export function ScrollToTop() {
                     <h4 className="text-xs sm:text-sm font-semibold text-primary" style={{ fontFamily: "'Inter', sans-serif" }}>
                       Quick Search
                     </h4>
-                    <span className="text-[10px] bg-accent/10 text-accent px-1.5 py-0.5 rounded font-medium">New</span>
+                    <span className="text-[10px] bg-accent/10 text-primary px-1.5 py-0.5 rounded font-medium">New</span>
                   </div>
                   <p className="hidden sm:block text-xs text-muted-foreground leading-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
                     Looking for a number? Search instantly now.

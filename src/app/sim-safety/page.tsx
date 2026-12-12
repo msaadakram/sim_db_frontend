@@ -81,7 +81,7 @@ export default function SimSafetyPage() {
           ]}
         />
         <article className="mx-auto w-full max-w-4xl px-4 pt-6 sm:px-6 lg:px-8">
-          <p className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-accent">
+          <p className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-primary">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" /> SIM safety hub
           </p>
           <h1 className="text-3xl leading-tight text-primary sm:text-4xl lg:text-[2.75rem]" style={{ fontFamily: "'Playfair Display', serif" }}>

@@ -124,7 +124,7 @@ export function HomeContent({ blogPosts }: HomeContentProps) {
                 <article key={operator.slug} className="flex flex-col rounded-2xl border border-border/70 bg-white p-5 shadow-sm transition hover:shadow-md">
                   <span className="mb-3 flex h-14 items-center" aria-hidden="true">
                     {OPERATOR_LOGOS[operator.slug] ? (
-                      <Image src={OPERATOR_LOGOS[operator.slug]} alt="" width={96} height={40} className="max-h-10 w-auto object-contain" />
+                      <Image src={OPERATOR_LOGOS[operator.slug]} alt={`${operator.name} logo`} width={96} height={40} className="max-h-10 w-auto object-contain" />
                     ) : (
                       <span className="flex h-10 w-20 items-center justify-center rounded-lg bg-primary text-sm font-bold tracking-wide text-white">SCOM</span>
                     )}
@@ -136,7 +136,6 @@ export function HomeContent({ blogPosts }: HomeContentProps) {
                   <Link
                     href={`/carrier/${operator.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    aria-label={`Open the ${operator.name} SIM guide`}
                   >
                     {operator.name} helplines &amp; help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>

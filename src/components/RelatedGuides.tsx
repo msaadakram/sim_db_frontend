@@ -19,7 +19,7 @@ export function RelatedGuides({ guides, title = 'Related guides' }: { guides: Re
       <ul className="grid gap-4 sm:grid-cols-2">
         {guides.map((guide) => (
           <li key={guide.slug} className="rounded-2xl border border-border/60 bg-white p-5 shadow-sm transition hover:shadow-md">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">{guide.category}</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-primary">{guide.category}</p>
             <h3 className="mb-2 leading-snug">
               <Link
                 href={`/blog/${guide.slug}`}
@@ -32,9 +32,8 @@ export function RelatedGuides({ guides, title = 'Related guides' }: { guides: Re
             <Link
               href={`/blog/${guide.slug}`}
               className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              aria-label={`Read: ${guide.title}`}
             >
-              Read guide <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Read guide<span className="sr-only">: {guide.title}</span> <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </li>
         ))}

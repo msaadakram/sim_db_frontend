@@ -7,7 +7,7 @@ import { generateMeta } from '@/lib/generate-meta';
 export const metadata: Metadata = generateMeta({
   title: 'Terms of Use — SIM OWNER DETAIL (Pakistan SIM Guides)',
   description:
-    'Terms for using SIM OWNER DETAIL guides: informational content only, no account services, official-source reliance, external links, liability limits and changes.',
+    'Terms for using SIM OWNER DETAIL: informational guides only, no account services, official-source reliance, external links, liability limits and changes.',
   path: '/terms',
 });
 

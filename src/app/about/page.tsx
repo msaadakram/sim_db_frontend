@@ -9,7 +9,7 @@ import { generateMeta } from '@/lib/generate-meta';
 export const metadata: Metadata = generateMeta({
   title: 'About SIM Owner Detail — Independent Pakistan SIM Guides',
   description:
-    'SIM OWNER DETAIL is an independent guide site for managing your own SIMs in Pakistan using official PTA and operator channels. How we research, what we never do, and how to reach us.',
+    'Independent Pakistan SIM guides using official PTA and operator channels: CNIC checks, lost-SIM blocking, biometrics and fraud reporting. Our process explained.',
   path: '/about',
 });
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
 
           <section className="mt-10">
             <h2 className="mb-4 flex items-center gap-2 text-2xl text-primary sm:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-              <BookOpenCheck className="h-6 w-6 text-accent" aria-hidden="true" /> How we research guides
+              <BookOpenCheck className="h-6 w-6 text-primary" aria-hidden="true" /> How we research guides
             </h2>
             <div className="space-y-4 text-[1.05rem] leading-relaxed text-foreground/90">
               <p>
@@ -67,7 +67,7 @@ export default function AboutPage() {
 
           <section className="mt-10">
             <h2 className="mb-4 flex items-center gap-2 text-2xl text-primary sm:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-              <ShieldCheck className="h-6 w-6 text-accent" aria-hidden="true" /> What we deliberately never do
+              <ShieldCheck className="h-6 w-6 text-primary" aria-hidden="true" /> What we deliberately never do
             </h2>
             <div className="space-y-4 text-[1.05rem] leading-relaxed text-foreground/90">
               <p>
@@ -84,7 +84,7 @@ export default function AboutPage() {
 
           <section className="mt-10">
             <h2 className="mb-4 flex items-center gap-2 text-2xl text-primary sm:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-              <Smartphone className="h-6 w-6 text-accent" aria-hidden="true" /> Independence &amp; the companion app
+              <Smartphone className="h-6 w-6 text-primary" aria-hidden="true" /> Independence &amp; the companion app
             </h2>
             <div className="space-y-4 text-[1.05rem] leading-relaxed text-foreground/90">
               <p>

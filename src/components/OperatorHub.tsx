@@ -123,7 +123,7 @@ export function OperatorHub({ slug }: { slug: string }) {
 
           <Section title={`Ownership transfer & duplicate ${operator.name} SIMs`}>
             <p className="flex items-start gap-2">
-              <RefreshCcw className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+              <RefreshCcw className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <span>{operator.transferNote}</span>
             </p>
             <p>
@@ -135,7 +135,7 @@ export function OperatorHub({ slug }: { slug: string }) {
 
           <Section title={`${operator.name} number prefixes`}>
             <p>
-              <ShieldCheck className="mr-1.5 inline h-5 w-5 text-accent" aria-hidden="true" />
+              <ShieldCheck className="mr-1.5 inline h-5 w-5 text-primary" aria-hidden="true" />
               {operator.prefixes} Because of number portability, a prefix shows the issuing network — not necessarily
               the network a number is on today. See the full{' '}
               <Link href="/sim-prefixes" className="font-medium text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">Pakistan prefix guide</Link> for every series and the porting caveat.

@@ -9,7 +9,7 @@ import { generateMeta } from '@/lib/generate-meta';
 export const metadata: Metadata = generateMeta({
   title: 'Contact SIM OWNER DETAIL — Email & Official Channels',
   description:
-    'Email support@simownerdetail.app about guide corrections or topics. For account help use your operator (Jazz 111, Zong 310, Ufone 333, Telenor 345, SCOM 355) or PTA CMS.',
+    'Email support@simownerdetail.app about guide corrections or topics. For account help use your operator \u2014 Jazz 111, Zong 310, Ufone 333, Telenor 345, SCOM 355.',
   path: '/contact',
 });
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
 
           <div className="mt-8 rounded-2xl border border-border/70 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="flex items-center gap-2 text-xl font-semibold text-foreground">
-              <Mail className="h-5 w-5 text-accent" aria-hidden="true" /> Email
+              <Mail className="h-5 w-5 text-primary" aria-hidden="true" /> Email
             </h2>
             <p className="mt-2 leading-relaxed text-foreground/85">
               <a
@@ -55,7 +55,7 @@ export default function ContactPage() {
 
           <section className="mt-10">
             <h2 className="mb-4 flex items-center gap-2 text-2xl text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>
-              <ShieldAlert className="h-6 w-6 text-accent" aria-hidden="true" /> For account help, go official first
+              <ShieldAlert className="h-6 w-6 text-primary" aria-hidden="true" /> For account help, go official first
             </h2>
             <figure className="overflow-x-auto rounded-2xl border border-border/70">
               <table className="w-full min-w-[520px] text-left text-sm sm:text-base">
@@ -97,8 +97,38 @@ export default function ContactPage() {
           </section>
 
           <section className="mt-10">
+            <h2 className="mb-4 text-2xl text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Before you email: three quick routes
+            </h2>
+            <ul className="list-disc space-y-2 pl-6 leading-relaxed text-foreground/90">
+              <li>
+                <strong>Something is wrong with your SIM or account</strong> — your operator answers in minutes on the
+                helplines above; we cannot change accounts, so official channels will always be faster than us.
+              </li>
+              <li>
+                <strong>You found harassment, fraud or a scam number</strong> — preserve screenshots and numbers, then
+                forward spam SMS to 9000 or report crimes to NCCIA on 1799. Emailing us a screenshot does not start an
+                official case.
+              </li>
+              <li>
+                <strong>A guide is wrong or outdated</strong> — that is exactly what our inbox is for. Include the guide
+                URL, what changed, and a link to the official PTA/operator page; corrections with sources are published
+                first.
+              </li>
+            </ul>
+            <p className="mt-4 leading-relaxed text-foreground/90">
+              What happens next: we read every message, verify corrections against official sources, and update the
+              affected guide with a fresh &ldquo;Last updated&rdquo; date. If your email needs a document we cannot
+              accept (CNIC images, OTPs, passwords), we will reply asking you to remove it and use the official channel
+              instead — never send those to us. Privacy questions about the little data this site actually holds are
+              covered in our{' '}
+              <Link href="/privacy" className="font-medium text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">Privacy Policy</Link>.
+            </p>
+          </section>
+
+          <section className="mt-10">
             <h2 className="mb-4 flex items-center gap-2 text-2xl text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>
-              <BookOpenCheck className="h-6 w-6 text-accent" aria-hidden="true" /> Guide corrections
+              <BookOpenCheck className="h-6 w-6 text-primary" aria-hidden="true" /> Guide corrections
             </h2>
             <p className="leading-relaxed text-foreground/90">
               Spotted a changed helpline number, code or procedure? Email the guide URL plus a link to the official

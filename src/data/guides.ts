@@ -167,7 +167,7 @@ export const GUIDES: Guide[] = [
     title: 'Block a Lost or Stolen SIM in Pakistan: Follow These Steps First',
     metaTitle: 'Lost SIM in Pakistan? Block It Fast — Step-by-Step Guide',
     metaDescription:
-      'Lost your phone or SIM? Call Jazz 111, Zong 310, Ufone 333, Telenor 345 or SCOM 355 to block it, secure your accounts, then get a replacement with the same number.',
+      'Lost your phone or SIM? Call Jazz 111, Zong 310, Ufone 333, Telenor 345 or SCOM 355 to block it, secure accounts, then replace it with the same number.',
     excerpt:
       'The first five minutes matter. Call your operator\u2019s helpline from any phone to block the SIM, protect the accounts linked to your number, then visit a franchise with your original CNIC for a replacement with the same number.',
     author: 'Saad Akram',
@@ -375,7 +375,7 @@ export const GUIDES: Guide[] = [
     title: 'Biometric SIM Verification in Pakistan: Why, Where and How It Works',
     metaTitle: 'Biometric SIM Verification in Pakistan — Full Guide 2026',
     metaDescription:
-      'Every new SIM in Pakistan needs NADRA biometric verification at an authorised outlet with your original CNIC. Where to verify, what to bring, and fingerprint problems explained.',
+      'New SIMs in Pakistan need NADRA biometric verification with your original CNIC at authorised outlets. Where to verify, activation and fingerprint fixes.',
     excerpt:
       'New SIMs in Pakistan are issued only after biometric verification against NADRA records. Here is where verification happens, what to bring, how activation follows, and what to do if your fingerprints do not match at the first attempt.',
     author: 'Saad Akram',
@@ -467,7 +467,7 @@ export const GUIDES: Guide[] = [
     title: 'SIM Ownership Transfer and Duplicate SIM Process in Pakistan',
     metaTitle: 'Transfer SIM Ownership or Get a Duplicate SIM — Process',
     metaDescription:
-      'Transferring a number to another CNIC or replacing a lost SIM both need biometric verification with original CNICs at the operator\u2019s franchise. Fees, steps and mistakes to avoid.',
+      'Transfer a number to a new CNIC holder or replace a lost SIM: both need biometric verification at the operator\u2019s franchise. Fees, steps and common mistakes.',
     excerpt:
       'Ownership transfer moves a number to a new CNIC holder; a duplicate SIM replaces a lost one under the same number. Both need biometric verification at the operator\u2019s franchise — here is exactly how each works and how they differ from porting.',
     author: 'Saad Akram',
@@ -565,9 +565,9 @@ export const GUIDES: Guide[] = [
   {
     slug: 'sim-fraud-and-scam-protection-pakistan',
     title: 'SIM Fraud and Mobile Scams in Pakistan: Spot Them and Protect Yourself',
-    metaTitle: 'SIM Fraud & Mobile Scams in Pakistan — How to Protect Yourself',
+    metaTitle: 'SIM Fraud & Mobile Scams in Pakistan \u2014 Protect Yourself',
     metaDescription:
-      'Fake prize SMS, impersonation calls and OTP phishing are the top SIM scams in Pakistan. Red flags, protection checklist, and exactly what to do if you fall for one.',
+      'Fake prize SMS, impersonation calls and OTP phishing are top SIM scams in Pakistan. Red flags, a protection checklist, and first steps if you fall for one.',
     excerpt:
       'Most SIM fraud in Pakistan starts with a convincing SMS or call. Learn the red flags of prize, loan and impersonation scams, the habits that block them, and the first steps to take if you have shared an OTP or money.',
     author: 'Saad Akram',
@@ -659,7 +659,7 @@ export const GUIDES: Guide[] = [
     title: 'PTA Complaint Guide Pakistan: CMS Portal, App and 0800-55055',
     metaTitle: 'How to Complain to PTA Pakistan — CMS Portal & 0800-55055',
     metaDescription:
-      'Operator won\u2019t fix it? Escalate to PTA via complaint.pta.gov.pk, the PTA CMS app or 0800-55055 (9am–9pm). When to complain, what to attach, and realistic timelines.',
+      'Operator won\u2019t fix it? Escalate to PTA via complaint.pta.gov.pk, the PTA CMS app or 0800-55055 (9am\u20139pm). When to complain and what evidence to attach.',
     excerpt:
       'PTA is the regulator of last resort for billing, SIM registration, porting and service disputes. This guide explains the operator-first rule, how to file at complaint.pta.gov.pk or 0800-55055, and how to attach evidence that gets cases resolved.',
     author: 'Saad Akram',
@@ -754,7 +754,7 @@ export const GUIDES: Guide[] = [
     title: 'How to Check Your Own Mobile Number on Jazz, Zong, Ufone & Telenor',
     metaTitle: 'Check Your Own Mobile Number (All Networks) — Codes & Apps',
     metaDescription:
-      'Forgot your own number? Jazz *99#, Zong *8#, Telenor blank SMS to 7421, plus app and helpline methods for every network including SCOM. Quick, official ways that work.',
+      'Forgot your own number? Jazz *99#, Zong *8#, Telenor blank SMS to 7421, plus app and helpline methods for Ufone and SCOM. Official ways that work in seconds.',
     excerpt:
       'New SIM, second phone, visitor SIM — everyone forgets a number sometimes. Dial the network\u2019s USSD code, send a blank SMS, or open the operator\u2019s official app: here are the working methods for each network.',
     author: 'Saad Akram',

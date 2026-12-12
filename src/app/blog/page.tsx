@@ -64,7 +64,7 @@ export default function BlogListPage() {
                   />
                 </Link>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{post.category}</p>
+                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-primary">{post.category}</p>
                   <h2 className="mb-2 text-lg leading-snug">
                     <Link href={`/blog/${post.slug}`} className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                       {post.title}
@@ -78,9 +78,8 @@ export default function BlogListPage() {
                     <Link
                       href={`/blog/${post.slug}`}
                       className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                      aria-label={`Read: ${post.title}`}
                     >
-                      Read guide <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      Read guide<span className="sr-only">: {post.title}</span> <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

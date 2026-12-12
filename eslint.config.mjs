@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Intentional CommonJS Node maintenance scripts (run with `node`, not bundled)
+    "scripts/**/*.js",
   ]),
 ]);
 

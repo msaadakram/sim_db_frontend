@@ -9,7 +9,7 @@ import { generateMeta } from '@/lib/generate-meta';
 export const metadata: Metadata = generateMeta({
   title: 'Privacy Policy — SIM OWNER DETAIL (Data We Actually Collect)',
   description:
-    'What SIM OWNER DETAIL collects: blog view counts (slug + IP) and newsletter emails only. No lookup data, no visitor tracking cookies, no CNIC or phone-number queries are received or stored.',
+    'What we collect: blog view counts (slug + IP) and newsletter emails only. No lookup data, tracking cookies, or CNIC/phone queries received or stored.',
   path: '/privacy',
 });
 

@@ -97,7 +97,6 @@ export function HeaderAppButton({
       href={getPlayStoreUrl('header')}
       target="_blank"
       rel="noopener"
-      aria-label={`${enT.headerButton} — ${urT.headerButton}`}
       className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-primary to-accent text-white shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm lg:px-5'
       } ${className}`.trim()}
@@ -180,7 +179,7 @@ export function AppPromoBlock({
         <p className="mt-4 text-sm">
           <Link
             href={APP_PAGE_PATH}
-            className="text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="text-primary underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {enT.learnMore}
             <Urdu> — {urT.learnMore}</Urdu>

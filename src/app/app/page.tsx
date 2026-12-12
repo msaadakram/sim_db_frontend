@@ -198,14 +198,14 @@ export default function AppPageRoute() {
                     href={APP_PRIVACY_POLICY_URL}
                     target="_blank"
                     rel="noopener"
-                    className="text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="text-primary underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     sim-owner-details-policy.pages.dev
                   </a>
                   . For this website, see our{' '}
                   <Link
                     href="/privacy"
-                    className="text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="text-primary underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Privacy Policy
                   </Link>{' '}
@@ -229,14 +229,14 @@ export default function AppPageRoute() {
                   See also our website{' '}
                   <Link
                     href="/disclaimer"
-                    className="text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="text-primary underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Disclaimer
                   </Link>{' '}
                   and{' '}
                   <Link
                     href="/blog"
-                    className="text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="text-primary underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     SIM verification guides
                   </Link>
