@@ -98,8 +98,8 @@ export default function AboutPage() {
               </p>
               <p className="flex flex-wrap items-center gap-2">
                 Found an error, or a procedure changed? Email us at{' '}
-                <a href="mailto:support@simownerdetail.app" className="inline-flex items-center gap-1.5 font-medium text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
-                  <Mail className="h-4 w-4" aria-hidden="true" /> support@simownerdetail.app
+                <a href="mailto:support@sim.simownerdetail.app" className="inline-flex items-center gap-1.5 font-medium text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                  <Mail className="h-4 w-4" aria-hidden="true" /> support@sim.simownerdetail.app
                 </a>{' '}
                 — corrections with official-source links are fixed first. See our{' '}
                 <Link href="/contact" className="font-medium text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">Contact page</Link> for what we can and cannot help with.

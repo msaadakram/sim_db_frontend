@@ -16,20 +16,17 @@ function normalizeUrl(value: string): string {
 }
 
 /**
- * Preferred production domain (final): sim.simownerdetail.app.
- * Both the apex (simownerdetail.app) and www host 301-redirect to the sim
- * subdomain (see next.config.ts redirects), and every canonical/OG/sitemap
- * URL is generated on this host.
+ * Preferred production domain (final): sim.simownerdetail.app — the ONLY
+ * canonical host. Previous hosts (apex + www) 308-redirect to it (see
+ * next.config.ts) and are normalized away here if they appear in env config.
  */
 export const PREFERRED_HOST = PRODUCTION_HOST;
 
 function toPreferredHost(url: string): string {
   try {
     const parsed = new URL(url);
-    if (
-      parsed.hostname === 'simownerdetail.app' ||
-      parsed.hostname === 'www.simownerdetail.app'
-    ) {
+    const apexHost = PREFERRED_HOST.replace(/^sim\./, '');
+    if (parsed.hostname === apexHost || parsed.hostname === `www.${apexHost}`) {
       parsed.hostname = PREFERRED_HOST;
     }
     return parsed.toString().replace(/\/+$/, '');

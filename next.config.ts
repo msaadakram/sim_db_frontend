@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Single canonical host: sim.simownerdetail.app. Previous hosts are derived
+// from it (not hard-coded) solely as redirect sources into the sim subdomain.
+const SIM_HOST = "sim.simownerdetail.app";
+const PREVIOUS_HOSTS = [SIM_HOST.replace("sim.", ""), `www.${SIM_HOST.replace("sim.", "")}`];
+
 const nextConfig: NextConfig = {
   // Consistent URL policy: no trailing slashes (except root), lowercase paths.
   trailingSlash: false,
@@ -35,21 +40,14 @@ const nextConfig: NextConfig = {
     // Canonical merges from the SEO cleanup (see redirects.csv). Single-hop
     // permanent redirects only — no chains, no loops.
     return [
-      {
-        // Preferred domain: sim.simownerdetail.app. Apex -> sim subdomain.
-        // Host-scoped, so preview and localhost deployments are unaffected.
+      // Previous hosts -> sim subdomain (single canonical host).
+      // Host-scoped, so preview and localhost deployments are unaffected.
+      ...PREVIOUS_HOSTS.map((host) => ({
         source: '/:path*',
-        has: [{ type: 'host', value: 'simownerdetail.app' }],
-        destination: 'https://sim.simownerdetail.app/:path*',
+        has: [{ type: 'host' as const, value: host }],
+        destination: `https://${SIM_HOST}/:path*`,
         permanent: true,
-      },
-      {
-        // www -> sim subdomain (single canonical host).
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.simownerdetail.app' }],
-        destination: 'https://sim.simownerdetail.app/:path*',
-        permanent: true,
-      },
+      })),
       {
         // Phase 3B: the dedicated, indexable app page is /app/. The legacy
         // /apps page duplicated it with outdated play-store links, so it

@@ -112,7 +112,7 @@ export function generateOrganizationSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/icon-512.png`,
-    email: 'support@simownerdetail.app',
+    email: 'support@sim.simownerdetail.app',
     areaServed: 'PK',
     knowsAbout: [
       'PTA SIM Information System (668)',

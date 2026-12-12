@@ -28,7 +28,7 @@ const SECTIONS = [
   {
     heading: 'Accuracy',
     paragraphs: [
-      'We research guides against official PTA and operator sources and date-stamp updates. Procedures, codes, fees and helplines can change; always confirm on the relevant official website before acting. If you find an error, email support@simownerdetail.app with the official source and we will correct it.',
+      'We research guides against official PTA and operator sources and date-stamp updates. Procedures, codes, fees and helplines can change; always confirm on the relevant official website before acting. If you find an error, email support@sim.simownerdetail.app with the official source and we will correct it.',
     ],
   },
   {
@@ -46,7 +46,7 @@ const SECTIONS = [
   {
     heading: 'Availability and changes',
     paragraphs: [
-      'Guides are written for users in Pakistan and reflect Pakistani regulation and operator practice as of their "Last updated" dates. Content may be revised, merged or removed as official procedures change; removed guide URLs that had a clear successor are redirected permanently, and withdrawn lookups are returned as 410 Gone rather than replaced with misleading content. We aim for zero placeholder text on live pages — if you ever find a blank or broken page, email support@simownerdetail.app and we will fix or remove it promptly.',
+      'Guides are written for users in Pakistan and reflect Pakistani regulation and operator practice as of their "Last updated" dates. Content may be revised, merged or removed as official procedures change; removed guide URLs that had a clear successor are redirected permanently, and withdrawn lookups are returned as 410 Gone rather than replaced with misleading content. We aim for zero placeholder text on live pages — if you ever find a blank or broken page, email support@sim.simownerdetail.app and we will fix or remove it promptly.',
     ],
   },
 ] as const;

@@ -9,7 +9,7 @@ import { generateMeta } from '@/lib/generate-meta';
 export const metadata: Metadata = generateMeta({
   title: 'Contact SIM OWNER DETAIL — Email & Official Channels',
   description:
-    'Email support@simownerdetail.app about guide corrections or topics. For account help use your operator \u2014 Jazz 111, Zong 310, Ufone 333, Telenor 345, SCOM 355.',
+    'Email support@sim.simownerdetail.app about guide corrections or topics. For account help use your operator \u2014 Jazz 111, Zong 310, Ufone 333, Telenor 345, SCOM 355.',
   path: '/contact',
 });
 
@@ -40,10 +40,10 @@ export default function ContactPage() {
             </h2>
             <p className="mt-2 leading-relaxed text-foreground/85">
               <a
-                href="mailto:support@simownerdetail.app"
+                href="mailto:support@sim.simownerdetail.app"
                 className="break-all text-lg font-medium text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                support@simownerdetail.app
+                support@sim.simownerdetail.app
               </a>
             </p>
             <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">

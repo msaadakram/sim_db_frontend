@@ -32,7 +32,7 @@ from this environment (no MongoDB credentials present); see Final Report.
 - `/blog/check-cnic-details-online-pakistan-latest-method-2026` → flagship guide.
 - `/blog/pakistan-cnic-and-number-detail-check-by-sms-method-2026-guide` → flagship guide.
 - `/blog/how-to-check-sim-details-pakistan-2026-guide` → flagship guide.
-- Apex `simownerdetail.app` → `https://www.simownerdetail.app` (host-scoped).
+- Apex and www hosts → `https://sim.simownerdetail.app` (host-scoped permanent redirects).
 
 ## New pages
 

@@ -80,11 +80,11 @@ export function Footer() {
               spam or fraud &mdash; for Jazz, Zong, Ufone, Telenor and SCOM.
             </p>
             <a
-              href="mailto:support@simownerdetail.app"
+              href="mailto:support@sim.simownerdetail.app"
               className="inline-flex items-center gap-2 text-sm text-white/80 underline-offset-4 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              support@simownerdetail.app
+              support@sim.simownerdetail.app
             </a>
           </div>
 

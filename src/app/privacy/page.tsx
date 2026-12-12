@@ -29,7 +29,7 @@ const SECTIONS = [
   {
     heading: 'Newsletter signup',
     paragraphs: [
-      'If you subscribe to our mailing list, we store the email address you submit and the date. That is the only purpose of the address; we do not sell or rent mailing lists. Every email includes an unsubscribe route, and you can also write to support@simownerdetail.app to be removed.',
+      'If you subscribe to our mailing list, we store the email address you submit and the date. That is the only purpose of the address; we do not sell or rent mailing lists. Every email includes an unsubscribe route, and you can also write to support@sim.simownerdetail.app to be removed.',
     ],
   },
   {
@@ -47,7 +47,7 @@ const SECTIONS = [
   {
     heading: 'Your rights and contact',
     paragraphs: [
-      'You may ask what data we hold about you (view-count IP records tied to your address, or a newsletter email), ask for correction or deletion, and object to guide-view recording from your connection — though deletion of IP-based view records may simply cause the guide to be counted again on your next visit. Write to support@simownerdetail.app from the relevant address and we will respond within 30 days. This policy was last updated 12 December 2026.',
+      'You may ask what data we hold about you (view-count IP records tied to your address, or a newsletter email), ask for correction or deletion, and object to guide-view recording from your connection — though deletion of IP-based view records may simply cause the guide to be counted again on your next visit. Write to support@sim.simownerdetail.app from the relevant address and we will respond within 30 days. This policy was last updated 12 December 2026.',
     ],
   },
 ] as const;

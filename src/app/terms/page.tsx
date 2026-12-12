@@ -52,7 +52,7 @@ const SECTIONS = [
   {
     heading: '7. Changes and contact',
     paragraphs: [
-      'We may update these Terms and will change the date below. Continued use after changes means you accept the updated Terms. Questions about these Terms: support@simownerdetail.app. See also our Privacy Policy and Disclaimer.',
+      'We may update these Terms and will change the date below. Continued use after changes means you accept the updated Terms. Questions about these Terms: support@sim.simownerdetail.app. See also our Privacy Policy and Disclaimer.',
     ],
   },
 ] as const;
