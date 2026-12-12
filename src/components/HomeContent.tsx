@@ -8,6 +8,7 @@ import { ScrollToTop } from '@/components/ScrollToTop';
 import { BlogSection, type BlogSectionPost } from '@/components/BlogSection';
 import { NewsletterSubscribeSection } from '@/components/NewsletterSubscribeSection';
 import { AppDownloadSection } from '@/components/AppDownloadSection';
+import { SiteSearch } from '@/components/SiteSearch';
 import { OPERATORS } from '@/data/operators';
 import { generateFaqSchema } from '@/lib/generate-meta';
 
@@ -78,6 +79,20 @@ export function HomeContent({ blogPosts }: HomeContentProps) {
       <Header />
       <main className="w-full">
         <HeroSection />
+
+        {/* Number & CNIC search engine (DL/CNC integration) */}
+        <section id="search" aria-label="Number and CNIC search" className="bg-white pb-4 pt-12 sm:pt-14">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center text-3xl text-primary sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Search by number or CNIC
+            </h2>
+            <p className="mx-auto mb-8 mt-3 max-w-2xl text-center text-foreground/75">
+              Enter a mobile number or CNIC to search the database here. If the data is not available on the
+              website, download the app and get it there.
+            </p>
+            <SiteSearch variant="compact" />
+          </div>
+        </section>
 
         {/* Start here */}
         <section aria-label="Start here" className="bg-white py-14 sm:py-16">

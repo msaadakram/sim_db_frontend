@@ -19,6 +19,7 @@ const OPERATOR_LINKS = [
 ] as const;
 
 const TOP_GUIDES = [
+  { label: 'Number & CNIC Search', href: '/search' },
   { label: 'Check SIMs on your CNIC (PTA 668)', href: '/blog/check-sims-registered-on-your-cnic' },
   { label: 'Block a lost SIM', href: '/blog/block-lost-sim-pakistan' },
   { label: 'Biometric SIM verification', href: '/blog/biometric-sim-verification-pakistan' },

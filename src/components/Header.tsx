@@ -25,6 +25,7 @@ const OPERATOR_LINKS = [
 
 const MAIN_LINKS = [
   { label: 'Home', href: '/' },
+  { label: 'Search', href: '/search' },
   { label: 'Check CNIC SIMs', href: '/blog/check-sims-registered-on-your-cnic' },
   ...OPERATOR_LINKS,
   { label: 'Prefixes', href: '/sim-prefixes' },
@@ -174,6 +175,7 @@ export function Header() {
 
             <p className="px-4 pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Sections</p>
             {[
+              { label: 'Number & CNIC Search', href: '/search' },
               { label: 'Number prefixes', href: '/sim-prefixes' },
               { label: 'SIM safety', href: '/sim-safety' },
               { label: 'All guides', href: '/blog' },

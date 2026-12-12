@@ -3,9 +3,9 @@ import { NextRequest, NextResponse } from 'next/server';
 /**
  * Gone (410) handling for removed URL groups (SEO cleanup, Phase 2).
  *
- * - /search and /api/website-search: the former other-person lookup feature
- *   (redirected visitors' numbers to name/CNIC/address results). Removed
- *   completely per content policy; these URLs intentionally return 410.
+ * - /api/website-search: the former gated lookup endpoint (superseded by the
+ *   plain /api/search proxy + backend /api/search). Intentionally 410.
+ *   (/search itself is live again as the Number & CNIC Search page.)
  * - /pk/check/* and /pk/carriers/*: 115 templated doorway pages. Removed.
  * - /features: thin marketing duplicate of the homepage. Removed.
  * - Five blog posts whose intent was other-person lookup (owner name by
@@ -18,7 +18,6 @@ import { NextRequest, NextResponse } from 'next/server';
  */
 
 const GONE_EXACT = new Set([
-  '/search',
   '/features',
   '/blog/check-sim-owner-name-details-online-pakistan-easy-method-2026',
   '/blog/check-sim-owner-details-pakistan-online-free-2026',
@@ -62,7 +61,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/search',
     '/api/website-search/:path*',
     '/features',
     '/pk/:path*',

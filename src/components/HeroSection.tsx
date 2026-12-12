@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ShieldCheck, PhoneOff, Hash, ArrowRight, MessageSquareText } from 'lucide-react';
+import { ShieldCheck, PhoneOff, Hash, ArrowRight, MessageSquareText, Search } from 'lucide-react';
 import Link from 'next/link';
 
 const HERO_STEPS = [
@@ -85,6 +85,9 @@ export function HeroSection() {
               <Link href="/blog/block-lost-sim-pakistan" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
                 <PhoneOff className="w-4 h-4" aria-hidden="true" /> Lost SIM? Block it fast
               </Link>
+              <a href="#search" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
+                <Search className="w-4 h-4" aria-hidden="true" /> Search a number or CNIC
+              </a>
               <Link href="/sim-prefixes" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
                 <Hash className="w-4 h-4" aria-hidden="true" /> Which network does 03xx belong to?
               </Link>

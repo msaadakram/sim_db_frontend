@@ -38,13 +38,15 @@ Use these variables locally and in Vercel:
 - `MONGODB_URI` (required at runtime for `/api/views` and `/api/newsletter`): MongoDB connection string.
 - `MONGODB_DB_NAME` (recommended): Target MongoDB database. Default is `sim-finder`.
 - `MONGODB_SOURCE_DB_NAME` (optional): Source DB for one-time migration to `MONGODB_DB_NAME` (default fallback: `blog_views`).
+- `SEARCH_API_BASE_URL`: Backend search engine base URL (`sim_db_backend`, default `https://sim-db-backend.vercel.app`). The website's `/api/search` route proxies validated mobile-number/CNIC queries to `{SEARCH_API_BASE_URL}/api/search?q=…`.
 - `NEXT_PUBLIC_SITE_URL` (recommended): Full site URL used for canonical, sitemap, and robots metadata (preferred domain: `https://sim.simownerdetail.app`).
 
-> SEO cleanup note: the former visitor number-lookup feature (`/search`,
-> `/api/website-search`, the short-link search gate and the external search
-> backend proxy) has been removed completely. Those URLs return **410 Gone**
-> (see `src/proxy.ts` and `redirects.csv`). Internal guide search on the 404
-> page searches this site's own guides only.
+> Search integration: `/search` (and the homepage search section) run the
+> Number & CNIC search engine via the `/api/search` proxy — no short-link
+> gate and no visitor-tracking cookies. When the backend has no data for a
+> query, the UI shows the Phase 3B app fallback block (EN + Urdu) directing
+> the visitor to download the Android app. The legacy gated endpoint
+> `/api/website-search` remains **410 Gone** (see `src/proxy.ts`).
 
 ## Database setup and migration
 
