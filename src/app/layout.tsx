@@ -1,19 +1,12 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import './globals.css';
-import { getSiteUrl } from '@/lib/site-url';
-import { generateMeta, generateStructuredData, generateOrganizationSchema } from '@/lib/generate-meta';
+import { generateMeta, generateOrganizationSchema, generateWebsiteSchema } from '@/lib/generate-meta';
 
-const SITE_URL = getSiteUrl();
-
-export const metadata = generateMeta({
-  title: 'SIM Owner Details | Phone Number Details & Mobile Number Check Online',
+export const metadata: Metadata = generateMeta({
+  title: 'SIM Owner Detail — Pakistan SIM Guides & CNIC Check',
   description:
-    'Check SIM owner details online, find phone number details, mobile number details, and SIM number check instantly. Verified SIM information system with sim owner details by number, sim details by number, and live tracker sim data.',
+    'Check SIMs on your CNIC via PTA 668, block a lost SIM, and report fraud. Official-method guides for Jazz, Zong, Ufone, Telenor and SCOM users in Pakistan.',
   path: '/',
-  surface: 'home',
-  type: 'website',
-  images: ['/og-default.png'],
 });
 
 export default function RootLayout({
@@ -21,22 +14,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const websiteSchema = generateStructuredData('website', {});
+  const websiteSchema = generateWebsiteSchema();
   const orgSchema = generateOrganizationSchema();
 
   return (
     <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
-      </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+        {children}
+      </body>
     </html>
   );
 }

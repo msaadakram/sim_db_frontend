@@ -19,11 +19,10 @@ const SITE_URL = getSiteUrl();
 const APP_PAGE_URL = `${SITE_URL}/app`;
 
 export const metadata: Metadata = generateMeta({
-  title: 'SIM OWNER DETAIL - PAK SIM Android App | Download on Google Play',
+  title: 'SIM OWNER DETAIL - PAK SIM App | Google Play Download',
   description:
-    'Download SIM OWNER DETAIL - PAK SIM, a simple utility app for convenient access to SIM-related information and services in Pakistan. How to install, privacy policy, disclaimer and FAQ.',
+    'Download SIM OWNER DETAIL - PAK SIM from Google Play: a simple utility app for SIM information and services in Pakistan. Install steps, privacy policy and FAQ.',
   path: '/app',
-  surface: 'apps',
   type: 'website',
 });
 

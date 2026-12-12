@@ -3,18 +3,14 @@ import { HomeContent } from '@/components/HomeContent';
 import { getHomepageBlogPosts } from '@/lib/blog';
 import { generateMeta } from '@/lib/generate-meta';
 
-export const metadata = generateMeta({
-  title: 'SIM Owner Details Online | Phone Number Details, Mobile Number Details & SIM Number Check',
+export const metadata: Metadata = generateMeta({
+  title: 'SIM Owner Detail — Pakistan SIM Guides & CNIC Check',
   description:
-    'Check SIM owner details online instantly. Find phone number details, mobile number details with name, SIM number check, sim details by number, and live tracker sim data. Fast, reliable SIM information system for SIM owner details by number online.',
+    'Check SIMs on your CNIC via PTA 668, block a lost SIM, and report fraud. Official-method guides for Jazz, Zong, Ufone, Telenor and SCOM users in Pakistan.',
   path: '/',
-  surface: 'home',
-  type: 'website',
-  images: ['/og-default.png'],
 });
 
-export default async function Page() {
+export default function Page() {
   const blogPosts = getHomepageBlogPosts(6);
-
   return <HomeContent blogPosts={blogPosts} />;
 }
