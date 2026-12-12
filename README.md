@@ -38,7 +38,7 @@ Use these variables locally and in Vercel:
 - `MONGODB_URI` (required at runtime for `/api/views` and `/api/newsletter`): MongoDB connection string.
 - `MONGODB_DB_NAME` (recommended): Target MongoDB database. Default is `sim-finder`.
 - `MONGODB_SOURCE_DB_NAME` (optional): Source DB for one-time migration to `MONGODB_DB_NAME` (default fallback: `blog_views`).
-- `NEXT_PUBLIC_SITE_URL` (recommended): Full site URL used for canonical, sitemap, and robots metadata (preferred domain: `https://www.simownerdetail.app`).
+- `NEXT_PUBLIC_SITE_URL` (recommended): Full site URL used for canonical, sitemap, and robots metadata (preferred domain: `https://sim.simownerdetail.app`).
 
 > SEO cleanup note: the former visitor number-lookup feature (`/search`,
 > `/api/website-search`, the short-link search gate and the external search

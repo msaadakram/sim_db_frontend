@@ -36,11 +36,18 @@ const nextConfig: NextConfig = {
     // permanent redirects only — no chains, no loops.
     return [
       {
-        // Preferred domain: apex -> www (Phase 5). Host-scoped, so preview
-        // and localhost deployments are unaffected.
+        // Preferred domain: sim.simownerdetail.app. Apex -> sim subdomain.
+        // Host-scoped, so preview and localhost deployments are unaffected.
         source: '/:path*',
         has: [{ type: 'host', value: 'simownerdetail.app' }],
-        destination: 'https://www.simownerdetail.app/:path*',
+        destination: 'https://sim.simownerdetail.app/:path*',
+        permanent: true,
+      },
+      {
+        // www -> sim subdomain (single canonical host).
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.simownerdetail.app' }],
+        destination: 'https://sim.simownerdetail.app/:path*',
         permanent: true,
       },
       {

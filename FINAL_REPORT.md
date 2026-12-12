@@ -51,7 +51,7 @@
 ## Needs your manual action
 
 1. **Merge/deploy** `seo-cleanup` to production (Vercel). Ensure env
-   `NEXT_PUBLIC_SITE_URL=https://www.simownerdetail.app`, `MONGODB_URI`, `MONGODB_DB_NAME`
+   `NEXT_PUBLIC_SITE_URL=https://sim.simownerdetail.app`, `MONGODB_URI`, `MONGODB_DB_NAME`
    are set; **delete now-unused env vars** (`SEARCH_API_BASE_URL`, all `SHORTLINK_*`,
    `NEXT_PUBLIC_*ADSTERRA/POPADS/MONETAG*`) and rotate any short-link provider API keys.
 2. **Database (no credentials existed here — no dump was taken):** optionally drop the

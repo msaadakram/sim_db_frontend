@@ -15,7 +15,7 @@ const SECTIONS = [
   {
     heading: '1. About this website',
     paragraphs: [
-      'SIM OWNER DETAIL (simownerdetail.app) is an independent informational website about managing mobile SIMs in Pakistan. By using this site you agree to these Terms. If you do not agree, please do not use the site.',
+      'SIM OWNER DETAIL (sim.simownerdetail.app) is an independent informational website about managing mobile SIMs in Pakistan. By using this site you agree to these Terms. If you do not agree, please do not use the site.',
     ],
   },
   {

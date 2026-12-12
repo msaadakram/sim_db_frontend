@@ -38,7 +38,7 @@ function gone(request: NextRequest): NextResponse {
     );
   }
   return new NextResponse(
-    '410 Gone\n\nThis page has been removed. See https://www.simownerdetail.app/\n',
+    '410 Gone\n\nThis page has been removed. See https://sim.simownerdetail.app/\n',
     { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8' } }
   );
 }
