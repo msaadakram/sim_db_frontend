@@ -35,34 +35,16 @@ npm run dev
 
 Use these variables locally and in Vercel:
 
-- `MONGODB_URI` (required): MongoDB connection string used by `/api/views`.
-- `MONGODB_DB_NAME` (recommended): Target MongoDB database used by the app. Default is `sim-finder`.
+- `MONGODB_URI` (required at runtime for `/api/views` and `/api/newsletter`): MongoDB connection string.
+- `MONGODB_DB_NAME` (recommended): Target MongoDB database. Default is `sim-finder`.
 - `MONGODB_SOURCE_DB_NAME` (optional): Source DB for one-time migration to `MONGODB_DB_NAME` (default fallback: `blog_views`).
-- `SEARCH_API_BASE_URL` (required for search): Base URL of backend API (for example `https://sim-db-backend.vercel.app`).
-- `SHORTLINK_SETTINGS_API_URL` (optional but recommended): URL of admin public gate settings endpoint (for example `https://your-admin-domain/api/public/website-gate-settings`).
-- `SHORTLINK_GATE_ENABLED` (optional): Enable website-only short-link gate after free searches.
-- `SHORTLINK_GATE_FREE_QUERIES` (optional): Number of free searches before short-link redirect starts (default `3`).
-- `SHORTLINK_GATE_RESET_WINDOW_MINUTES` (optional fallback): Resets free-search quota after this many minutes when settings API is unavailable (default `1440`).
-- `SHORTLINK_UNLOCK_SECRET` (required when gate enabled): Secret used to verify short-link return tokens.
-- `SHORTLINK_REDIRECT_BASE_URL` (recommended): Public URL used as short-link destination base (helps providers reject neither localhost nor private URLs).
-- `SHORTLINK_CUTY_API_KEY`, `SHORTLINK_EXE_API_KEY`, `SHORTLINK_GPLINKS_API_KEY`, `SHORTLINK_SHRINKEARN_API_KEY`: API keys for short-link providers.
-- `NEXT_PUBLIC_POPADS_ANDROID_DIRECT_URL` (recommended for Android fallback): Exact PopAds direct-link URL used on trusted tap fallback only; do not use shorteners or redirect wrappers.
-- `NEXT_PUBLIC_ADSTERRA_ANDROID_DIRECT_URL` (optional legacy fallback): Used only when `NEXT_PUBLIC_POPADS_ANDROID_DIRECT_URL` is not set.
-- `NEXT_PUBLIC_MONETAG_ZONE_ID` (recommended): Monetag popunder zone ID used on the search results page.
-- `NEXT_PUBLIC_MONETAG_INPAGE_ZONE_ID` (recommended): Monetag In-Page Push zone ID used on the search results page (default `10827158`).
-- `NEXT_PUBLIC_SITE_URL` (recommended): Full site URL used for canonical, sitemap, and robots metadata.
+- `NEXT_PUBLIC_SITE_URL` (recommended): Full site URL used for canonical, sitemap, and robots metadata (preferred domain: `https://www.simownerdetail.app`).
 
-## Website-only short-link search gate
-
-- Search flow is enforced in the website route `/api/website-search` (frontend app), not in backend `/api/search`.
-- Direct backend API calls are not blocked by this website gate.
-- Flow:
-   1. Searches 1-3: direct output
-   2. Search 4: Cuty
-   3. Search 5: Exe
-   4. Search 6: GPLinks
-   5. Search 7: ShrinkEarn
-   6. Search 8+: repeat from Cuty
+> SEO cleanup note: the former visitor number-lookup feature (`/search`,
+> `/api/website-search`, the short-link search gate and the external search
+> backend proxy) has been removed completely. Those URLs return **410 Gone**
+> (see `src/proxy.ts` and `redirects.csv`). Internal guide search on the 404
+> page searches this site's own guides only.
 
 ## Database setup and migration
 

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { NewsletterSubscribeSection } from './NewsletterSubscribeSection';
+import { AppFallbackBlock } from './AppPromoBlock';
 interface BlogPost {
   id: string | number;
   slug: string;
@@ -196,6 +197,10 @@ export function BlogPage({ posts }: BlogPageProps) {
               >
                 Reset Filters
               </button>
+              {/* Phase 3B fallback for the no-results state */}
+              <div className="mx-auto mt-10 max-w-3xl text-left">
+                <AppFallbackBlock />
+              </div>
             </motion.div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 justify-items-center">

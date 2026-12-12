@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { Smartphone, Shield, Search, MapPin, Bell, Users, Globe, Lock, Eye, Database, CheckCircle, Download, Apple, Play, ArrowRight, Clock } from 'lucide-react';
+import { Smartphone, Shield, Search, MapPin, Bell, Users, Globe, Lock, Eye, Database, CheckCircle, Download, Play, ArrowRight, Clock } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import { APP_PRIVACY_POLICY_URL, APP_PAGE_PATH } from '@/lib/app-promo';
 
 export function PrivacyPage() {
   const [isVisible, setIsVisible] = useState(false);
@@ -177,6 +178,37 @@ export function PrivacyPage() {
         </div>
       </section>
 
+      {/* Android app privacy policy (Phase 3B) */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-border/50 bg-muted/20 p-6 sm:p-8" role="note">
+            <h2 className="text-xl text-primary sm:text-2xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Android App Privacy Policy
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground" style={{ fontFamily: "'Inter', sans-serif" }}>
+              The Android app <span className="font-medium text-primary">SIM OWNER DETAIL - PAK SIM</span> has its
+              own privacy policy, available at{' '}
+              <a
+                href={APP_PRIVACY_POLICY_URL}
+                target="_blank"
+                rel="noopener"
+                className="break-all text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {APP_PRIVACY_POLICY_URL}
+              </a>
+              . This page describes this website; the linked policy describes the app. Learn more on the{' '}
+              <Link href={APP_PAGE_PATH} className="text-accent underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                Android App page
+              </Link>
+              .
+            </p>
+            <p lang="ur" dir="rtl" className="urdu-text mt-2 leading-relaxed text-muted-foreground">
+              اینڈرائیڈ ایپ کی پرائیویسی پالیسی اوپر دیے گئے لنک پر دستیاب ہے۔
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* About steps */}
       <section className="relative py-12 sm:py-16 bg-gradient-to-b from-muted/20 to-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -314,42 +346,29 @@ export function PrivacyPage() {
             Get the App
           </h2>
           <p className="text-lg sm:text-xl text-white/90 mb-10 max-w-2xl mx-auto">
-            Download SIM Owner Detail and access SIM owner details, phone number verification, and live tracker guidance on the go.
+            A simple utility app for convenient access to SIM-related information and services in Pakistan.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <motion.a
-              href="https://apps.apple.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-primary rounded-2xl hover:bg-gray-50 transition-all duration-300 shadow-2xl group w-full sm:w-auto"
-            >
-              <Apple className="w-6 h-6" />
-              <div className="text-left">
-                <p className="text-xs opacity-60">Download on the</p>
-                <p className="text-lg font-semibold -mt-1">App Store</p>
-              </div>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </motion.a>
-            <motion.a
-              href="https://play.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-primary rounded-2xl hover:bg-gray-50 transition-all duration-300 shadow-2xl group w-full sm:w-auto"
+            <Link
+              href={APP_PAGE_PATH}
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-primary rounded-2xl hover:bg-gray-50 transition-all duration-300 shadow-2xl group w-full sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Play className="w-6 h-6" />
               <div className="text-left">
-                <p className="text-xs opacity-60">Get it on</p>
-                <p className="text-lg font-semibold -mt-1">Google Play</p>
+                <p className="text-xs opacity-60">Android App</p>
+                <p className="text-lg font-semibold -mt-1">SIM OWNER DETAIL - PAK SIM</p>
               </div>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </motion.a>
+            </Link>
           </div>
+          <p className="mt-4 text-sm text-white/80">
+            App privacy policy:{' '}
+            <a href={APP_PRIVACY_POLICY_URL} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              sim-owner-details-policy.pages.dev
+            </a>
+          </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm">
-            <Link href="/apps" className="text-white/90 hover:text-white underline underline-offset-4">
+            <Link href={APP_PAGE_PATH} className="text-white/90 hover:text-white underline underline-offset-4">
               Learn more about the app
             </Link>
             <span className="text-white/50">•</span>

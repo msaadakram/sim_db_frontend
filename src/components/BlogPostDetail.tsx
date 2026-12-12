@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { NewsletterSubscribeSection } from './NewsletterSubscribeSection';
+import { AppPromoBlock } from './AppPromoBlock';
 import { withSeoAlt } from '@/lib/seo-keywords';
 
 interface PostData {
@@ -776,6 +777,11 @@ export function BlogPostDetail({ post, relatedPosts }: BlogPostDetailProps) {
               </motion.div>
 
 
+
+              {/* Phase 3B: one compact app block at the end of the article (guide placement) */}
+              <div className="mt-12 sm:mt-16">
+                <AppPromoBlock placement="guide" variant="compact" headingLevel="h3" />
+              </div>
 
               {/* Related Posts */}
               {relatedPosts.length > 0 && (

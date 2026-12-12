@@ -1,7 +1,6 @@
 import { Suspense, lazy } from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
-import { GlobalSearchCard } from '@/components/GlobalSearchCard';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { generateMeta, generateStructuredData, generateBreadcrumbSchema } from '@/lib/generate-meta';
 
@@ -92,7 +91,6 @@ export default function JazzCarrierPage() {
       <Header />
       <main className="w-full">
         <div className="pt-16 sm:pt-20">
-          <GlobalSearchCard className="pt-5 sm:pt-6 pb-5 sm:pb-7" />
 
           <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-b from-[#FEF7F0] via-white to-white">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

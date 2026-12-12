@@ -1,4 +1,16 @@
 :root {
 	--font-inter-stack: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	--font-playfair-stack: "Playfair Display", Georgia, "Times New Roman", serif;
+	/* Urdu: system Nastaliq/Naskh stack (Android/Windows ship Noto Nastaliq Urdu).
+	   No webfont is downloaded on every page, so there is no font-display swap
+	   cost; if a Nastaliq webfont is ever self-hosted, load it with
+	   font-display: swap only on pages that render Urdu blocks. */
+	--font-urdu-stack: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* Readable Urdu blocks (always pair with lang="ur" dir="rtl"). */
+[lang="ur"],
+.urdu-text {
+	font-family: var(--font-urdu-stack);
+	line-height: 1.9;
 }

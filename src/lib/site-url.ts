@@ -14,10 +14,29 @@ function normalizeUrl(value: string): string {
   return withProtocol.replace(/\/+$/, '');
 }
 
+/**
+ * Preferred production domain (SEO cleanup, Phase 5): www.
+ * The apex host 301-redirects to www (see next.config.ts redirects), and
+ * every canonical/OG/sitemap URL is generated on this host.
+ */
+export const PREFERRED_HOST = 'www.simownerdetail.app';
+
+function toPreferredHost(url: string): string {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'simownerdetail.app') {
+      parsed.hostname = PREFERRED_HOST;
+    }
+    return parsed.toString().replace(/\/+$/, '');
+  } catch {
+    return url;
+  }
+}
+
 export function getSiteUrl(): string {
   const explicitSiteUrl = normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL ?? '');
   if (explicitSiteUrl) {
-    return explicitSiteUrl;
+    return toPreferredHost(explicitSiteUrl);
   }
 
   const vercelProductionUrl = normalizeUrl(
@@ -33,4 +52,10 @@ export function getSiteUrl(): string {
   }
 
   return DEFAULT_LOCAL_SITE_URL;
+}
+
+/** Absolute canonical URL for a site path (e.g. '/sim-safety'). */
+export function getCanonicalUrl(path: string): string {
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${getSiteUrl()}${cleanPath === '/' ? '' : cleanPath}`;
 }

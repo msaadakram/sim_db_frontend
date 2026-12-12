@@ -1,172 +1,168 @@
-'use client';
-
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Phone, Mail } from 'lucide-react';
+import { AppDisclaimer, PlayStoreBadgeLink } from './AppPromoBlock';
+import { APP_PAGE_PATH, APP_PROMO_TEXT } from '@/lib/app-promo';
+
+/**
+ * Site footer (SEO cleanup, Phase 3) — identical on every page.
+ * Working links only: category hubs, top guides, company and legal pages,
+ * sitemap. Independent-guide disclaimer (not affiliated with PTA/operators).
+ */
+
+const OPERATOR_LINKS = [
+  { label: 'Jazz SIM guide', href: '/carrier/jazz' },
+  { label: 'Zong SIM guide', href: '/carrier/zong' },
+  { label: 'Ufone SIM guide', href: '/carrier/ufone' },
+  { label: 'Telenor SIM guide', href: '/carrier/telenor' },
+  { label: 'SCOM SIM guide', href: '/carrier/scom' },
+  { label: 'Number prefix guide', href: '/sim-prefixes' },
+] as const;
+
+const TOP_GUIDES = [
+  { label: 'Check SIMs on your CNIC (PTA 668)', href: '/blog/check-sims-registered-on-your-cnic' },
+  { label: 'Block a lost SIM', href: '/blog/block-lost-sim-pakistan' },
+  { label: 'Biometric SIM verification', href: '/blog/biometric-sim-verification-pakistan' },
+  { label: 'Report spam & fraud calls', href: '/blog/report-spam-and-fraud-calls-pakistan' },
+  { label: 'Ownership transfer & duplicate SIM', href: '/blog/sim-ownership-transfer-pakistan' },
+  { label: 'All guides', href: '/blog' },
+] as const;
+
+const COMPANY_LINKS = [
+  { label: 'About us', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Android App', href: '/app' },
+  { label: 'SIM safety hub', href: '/sim-safety' },
+] as const;
+
+const LEGAL_LINKS = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms', href: '/terms' },
+  { label: 'Disclaimer', href: '/disclaimer' },
+  { label: 'Sitemap', href: '/sitemap.xml' },
+] as const;
+
+function FooterLinks({ links }: { links: readonly { label: string; href: string }[] }) {
+  return (
+    <ul className="space-y-2.5 text-sm sm:text-base">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link
+            href={link.href}
+            className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-primary text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-8 sm:mb-12">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-2 mb-3 sm:mb-4">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#7DB9BC] to-[#5A9EA1] flex items-center justify-center">
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+          <div className="lg:col-span-2">
+            <div className="mb-3 flex items-center gap-2 sm:mb-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#7DB9BC] to-[#5A9EA1]" aria-hidden="true">
+                <Phone className="h-5 w-5 text-white" />
               </div>
               <span className="text-xl sm:text-2xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 SIM OWNER DETAIL
               </span>
             </div>
-            <p className="text-white/70 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Your trusted platform for SIM owner details online check, phone number details, mobile number details with name, SIM number check, sim details by number, and live tracker sim data.
+            <p className="mb-4 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
+              Independent, step-by-step guides for managing your own SIMs in Pakistan: checking SIMs issued on
+              your CNIC through PTA&rsquo;s 668 service, blocking a lost SIM, biometric verification, and reporting
+              spam or fraud &mdash; for Jazz, Zong, Ufone, Telenor and SCOM.
             </p>
-            <div className="flex gap-3 sm:gap-4">
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                href="https://facebook.com/simownerdetail"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
-                aria-label="Facebook"
+            <a
+              href="mailto:support@simownerdetail.app"
+              className="inline-flex items-center gap-2 text-sm text-white/80 underline-offset-4 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
+            >
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              support@simownerdetail.app
+            </a>
+          </div>
+
+          <nav aria-label="Operator guides">
+            <h3 className="mb-3 text-base sm:mb-4 sm:text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Operators
+            </h3>
+            <FooterLinks links={OPERATOR_LINKS} />
+          </nav>
+
+          <nav aria-label="Top guides">
+            <h3 className="mb-3 text-base sm:mb-4 sm:text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Top guides
+            </h3>
+            <FooterLinks links={TOP_GUIDES} />
+          </nav>
+
+          <div>
+            <nav aria-label="Company">
+              <h3 className="mb-3 text-base sm:mb-4 sm:text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Company
+              </h3>
+              <FooterLinks links={COMPANY_LINKS} />
+            </nav>
+            <nav aria-label="Legal" className="mt-6">
+              <h3 className="mb-3 text-base sm:mb-4 sm:text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Legal
+              </h3>
+              <FooterLinks links={LEGAL_LINKS} />
+            </nav>
+          </div>
+        </div>
+
+        {/* Android App — link to /app plus Google Play badge (footer placement, Phase 3B) */}
+        <div className="mb-8 rounded-2xl border border-white/15 bg-white/5 p-5 sm:mb-10 sm:p-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div>
+              <Link
+                href={APP_PAGE_PATH}
+                className="text-lg text-white underline-offset-4 hover:text-white/90 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-xl"
+                style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                <Facebook className="w-4 h-4 sm:w-5 sm:h-5" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                href="https://twitter.com/simownerdetail"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-4 h-4 sm:w-5 sm:h-5" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                href="https://instagram.com/simownerdetail"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                href="https://linkedin.com/company/simownerdetail"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4 sm:w-5 sm:h-5" />
-              </motion.a>
+                {APP_PROMO_TEXT.en.footerLink}
+              </Link>
+              <span lang="ur" dir="rtl" className="urdu-text mt-1 block text-base text-white/80">
+                {APP_PROMO_TEXT.ur.footerLink}
+              </span>
+              <p className="mt-1 max-w-md text-sm text-white/70">{APP_PROMO_TEXT.en.text}</p>
             </div>
+            <PlayStoreBadgeLink placement="footer" className="ml-auto" />
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-base sm:text-lg mb-3 sm:mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Quick Links
-            </h3>
-            <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">SIM Owner Details Online Check</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">Phone Number Details with Name</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">Mobile Number Details Check</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">SIM Number Check Tool</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">SIM Details by Number</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">Live Tracker SIM Data</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-base sm:text-lg mb-3 sm:mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Our Services
-            </h3>
-            <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">SIM Owner Details by Number</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">Phone Number Owner Lookup</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">Number Verification & Check</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">Mobile Number Owner Name Search</Link>
-              </li>
-              <li>
-                <Link href="/pk/check" className="text-white/70 hover:text-accent transition-colors">SIM Information System</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-base sm:text-lg mb-3 sm:mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Contact Us
-            </h3>
-            <ul className="space-y-3 sm:space-y-4 text-sm sm:text-base" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <li className="flex items-start gap-2 sm:gap-3">
-                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-white/70">
-                  Karachi, Pakistan
-                </span>
-              </li>
-              <li className="flex items-start gap-2 sm:gap-3">
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-white/70">
-                  +92 300 1234567
-                </span>
-              </li>
-              <li className="flex items-start gap-2 sm:gap-3">
-                <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-white/70 break-all">
-                  info@simownerdetail.app
-                </span>
-              </li>
-            </ul>
-          </div>
+          <AppDisclaimer className="mt-4" textClassName="text-white/60" />
         </div>
 
-        <div className="mb-8 sm:mb-12 rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6">
-          <h3 className="text-lg sm:text-xl mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-            SIM Owner Details & Phone Number Details Platform
-          </h3>
-          <p className="text-white/85 text-sm sm:text-base leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-            We provide practical, privacy-conscious tools to help users check SIM owner details online, find phone number details, get mobile number details with name, and run SIM number check with verified SIM information system. Our focus is fast, reliable SIM owner details by number, sim details by number, and live tracker sim data for Pakistan.
+        <div className="border-t border-white/10 pt-6 sm:pt-8">
+          <p className="mb-4 max-w-4xl text-xs leading-relaxed text-white/60 sm:text-sm">
+            SIM OWNER DETAIL is an independent informational website. It is not affiliated with the Pakistan
+            Telecommunication Authority (PTA), the Government of Pakistan, or any mobile operator (Jazz, Zong,
+            Ufone, Telenor or SCOM). Operator names belong to their owners. Always confirm procedures on the
+            operator&rsquo;s or PTA&rsquo;s official website before acting.
           </p>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-6 sm:pt-8 border-t border-white/10">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
-            <p className="text-white/70 text-xs sm:text-sm text-center md:text-left" style={{ fontFamily: "'Inter', sans-serif" }}>
-              © {currentYear} SIM Owner Details & Phone Number Details. All rights reserved.
+          <div className="flex flex-col items-center justify-between gap-3 sm:gap-4 md:flex-row">
+            <p className="text-center text-xs text-white/70 sm:text-sm md:text-left">
+              &copy; {currentYear} SIM OWNER DETAIL. All rights reserved.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <Link href="/privacy" className="text-white/70 hover:text-accent transition-colors">Privacy Policy</Link>
-              <Link href="/privacy" className="text-white/70 hover:text-accent transition-colors">About the App</Link>
-              <Link href="/disclaimer" className="text-white/70 hover:text-accent transition-colors">Terms of Service</Link>
-              <Link href="/apps" className="text-white/70 hover:text-accent transition-colors">Our Apps</Link>
+            <div className="flex flex-wrap justify-center gap-4 text-xs sm:gap-6 sm:text-sm">
+              <Link href="/privacy" className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                Terms
+              </Link>
+              <Link href="/disclaimer" className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                Disclaimer
+              </Link>
+              <Link href="/sitemap.xml" className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                Sitemap
+              </Link>
             </div>
           </div>
         </div>

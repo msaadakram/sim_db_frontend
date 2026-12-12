@@ -5,6 +5,7 @@ import { Calendar, User, ArrowRight, Clock, Tag, TrendingUp, Sparkles } from 'lu
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { AppFallbackBlock } from './AppPromoBlock';
 import { getHomepageBlogPosts } from '@/lib/blog';
 
 interface BlogPost {
@@ -72,7 +73,14 @@ export function BlogSection({ initialPosts }: BlogSectionProps) {
   }
 
   if (posts.length === 0) {
-    return null;
+    // Phase 3B fallback: never render a blank section when there is no data.
+    return (
+      <section className="relative py-12 sm:py-16 bg-white">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AppFallbackBlock />
+        </div>
+      </section>
+    );
   }
 
   return (

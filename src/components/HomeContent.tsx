@@ -7,14 +7,13 @@ import { LazySection } from '@/components/LazySection';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { BlogSection } from '@/components/BlogSection';
 import { NewsletterSubscribeSection } from '@/components/NewsletterSubscribeSection';
-import { useRouter } from 'next/navigation';
+import { AppDownloadSection } from '@/components/AppDownloadSection';
 
-// Lazy load components
+// Lazy load components (the Phase 3B app section is imported statically
+// above so it is server-rendered — LazySection would hide it from SSR/SEO)
 const FeaturesSection = lazy(() => import('@/components/FeaturesSection').then(m => ({ default: m.FeaturesSection })));
-const AppDownloadSection = lazy(() => import('@/components/AppDownloadSection').then(m => ({ default: m.AppDownloadSection })));
 const ServiceSection = lazy(() => import('@/components/ServiceSection').then(m => ({ default: m.ServiceSection })));
 const HowItWorksSection = lazy(() => import('@/components/HowItWorksSection').then(m => ({ default: m.HowItWorksSection })));
-const TestimonialsSection = lazy(() => import('@/components/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })));
 const DisclaimerSection = lazy(() => import('@/components/DisclaimerSection').then(m => ({ default: m.DisclaimerSection })));
 const CTASection = lazy(() => import('@/components/CTASection').then(m => ({ default: m.CTASection })));
 const Footer = lazy(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
@@ -45,8 +44,6 @@ interface HomeContentProps {
 }
 
 export function HomeContent({ blogPosts }: HomeContentProps) {
-    const router = useRouter();
-
     useEffect(() => {
         document.documentElement.style.scrollBehavior = 'smooth';
         return () => {
@@ -54,21 +51,11 @@ export function HomeContent({ blogPosts }: HomeContentProps) {
         };
     }, []);
 
-    const handleSearch = (query: string, type: 'mobile' | 'cnic') => {
-        router.push(`/search?query=${encodeURIComponent(query)}&type=${type}`);
-    };
-
     return (
         <div className="min-h-screen overflow-x-hidden">
             <Header />
             <main className="w-full">
-                <HeroSection onSearch={handleSearch} />
-
-                <Suspense fallback={<SectionLoader />}>
-                    <LazySection>
-                        <AppDownloadSection />
-                    </LazySection>
-                </Suspense>
+                <HeroSection />
 
                 <Suspense fallback={<SectionLoader />}>
                     <LazySection>
@@ -88,17 +75,11 @@ export function HomeContent({ blogPosts }: HomeContentProps) {
                     </LazySection>
                 </Suspense>
 
-                <Suspense fallback={<SectionLoader />}>
-                    <LazySection>
-                        <TestimonialsSection />
-                    </LazySection>
-                </Suspense>
-
                 <BlogSection initialPosts={blogPosts} />
 
                 <NewsletterSubscribeSection
-                    title="Get SIM Owner Details & Phone Number Details Updates"
-                    description="Receive the latest guides on SIM owner details online check, SIM owner details by number, phone number details with name, mobile number details with owner name, SIM number check, and sim details by number in Pakistan."
+                    title="New SIM safety guides, first"
+                    description="Occasional emails when we publish a new guide on checking your own CNIC SIMs, blocking a lost SIM, biometric verification or reporting fraud in Pakistan. No spam, unsubscribe anytime."
                 />
 
                 <Suspense fallback={<SectionLoader />}>
@@ -112,6 +93,10 @@ export function HomeContent({ blogPosts }: HomeContentProps) {
                         <CTASection />
                     </LazySection>
                 </Suspense>
+
+                {/* Phase 3B: the one homepage app section, below the main content.
+                    Rendered statically (not LazySection) so it appears in SSR HTML. */}
+                <AppDownloadSection />
 
                 <Suspense fallback={<SectionLoader />}>
                     <Footer />

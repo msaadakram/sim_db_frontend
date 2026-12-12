@@ -1,6 +1,5 @@
 import { Suspense, lazy } from 'react';
 import { Header } from '@/components/Header';
-import { GlobalSearchCard } from '@/components/GlobalSearchCard';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { PrivacyPage as PrivacyPageContent } from '@/components/PrivacyPage';
 import { generateMeta, generateStructuredData, generateBreadcrumbSchema } from '@/lib/generate-meta';
@@ -56,7 +55,6 @@ export default function PrivacyRoutePage() {
       <Header />
       <main className="w-full">
         <div className="pt-16 sm:pt-20">
-          <GlobalSearchCard className="pt-5 sm:pt-6 pb-5 sm:pb-7" />
           <PrivacyPageContent />
           <Suspense fallback={<SectionLoader />}>
             <Footer />
